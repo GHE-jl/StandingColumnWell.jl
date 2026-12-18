@@ -4,6 +4,8 @@ CurrentModule = StandingColumnWell
 
 # StandingColumnWell.jl
 
+These docs follow the latest release on main.
+
 *Thermal response of standing column wells (SCW), part of the GHE.jl ecosystem.*
 
 The package implements the β-ILS analytical model of Nguyen et al. (2025), improved by Jacques et
@@ -23,6 +25,31 @@ source, the temporal superposition and the fluid properties/correlations.
 - **Outlet g-function** ([`βils_outlet`](@ref)) — outlet fluid temperature response of the
   SCW for 1 W/m (Jacques et al. 2025, Eq. 27), to be used with `convolution` or `convolution_ns`
   from `GroundHeatExchanger.jl`.
+
+## Quick start
+
+```julia
+using StandingColumnWell
+
+t = collect(3600.0:3600.0:(3600.0 * 24 * 365)) # time [s], 1 h to 1 year
+V, β, T₀ = 0.001633, 0.1, 10.0                 # flow rate [m³/s], bleed ratio [-], T [°C]
+rb, ri, ro, H = 0.0855, 0.0247, 0.0302, 213.0  # borehole/pipe radii [m], saturated length [m]
+kp, ϵb, ϵp = 0.4, 0.0, 0.0                     # pipe conductivity [W/mK], roughness [m]
+ΔHₚ, rₚ = 0.22, 100.0                          # drawdown [m], influence radius [m]
+k = [H 2.7 2.2e6]                              # thermal layers: thickness, ks, Cs
+K = [H 1e-6]                                   # hydraulic layers: thickness, K [m/s]
+
+g = βils_outlet(t, V, β, H, rb, ro, ri, k, kp, K, T₀, ϵb, ϵp, ΔHₚ, rₚ) # outlet g-function, 1 W/m
+```
+
+## Scripts
+
+The `script/` folder has its own environment: `julia --project=script script/<name>.jl`.
+
+| Script | What it shows |
+|---|---|
+| `script_validation_GBeaudry.jl` | Borehole wall and outlet β-ILS g-functions of a SCW in a layered ground |
+| `script_validation_LJacques.jl` | Non-stationary simulation of a SCW with variable pumping and bleed flow rates |
 
 ## References
 

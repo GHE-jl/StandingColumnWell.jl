@@ -1,6 +1,6 @@
 name = "StandingColumnWell"
 uuid = "14553381-1095-437c-82ce-6f40d6ca339a"
-version = "1.0.0-DEV"
+version = "1.0.0"
 authors = ["Gabriel-Dion <dion.gabriel100@gmail.com>"]
 
 [deps]
