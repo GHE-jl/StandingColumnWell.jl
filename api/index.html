@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>API reference · StandingColumnWell.jl</title><meta name="title" content="API reference · StandingColumnWell.jl"/><meta property="og:title" content="API reference · StandingColumnWell.jl"/><meta property="twitter:title" content="API reference · StandingColumnWell.jl"/><meta name="description" content="Documentation for StandingColumnWell.jl."/><meta property="og:description" content="Documentation for StandingColumnWell.jl."/><meta property="twitter:description" content="Documentation for StandingColumnWell.jl."/><meta property="og:url" content="https://GHE-jl.github.io/StandingColumnWell.jl/api/"/><meta property="twitter:url" content="https://GHE-jl.github.io/StandingColumnWell.jl/api/"/><link rel="canonical" href="https://GHE-jl.github.io/StandingColumnWell.jl/api/"/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../">Home</a></li><li class="is-active"><a class="tocitem" href>API reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>API reference</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>API reference</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/GHE-jl/StandingColumnWell.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/GHE-jl/StandingColumnWell.jl/blob/main/docs/src/api.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="API-reference"><a class="docs-heading-anchor" href="#API-reference">API reference</a><a id="API-reference-1"></a><a class="docs-heading-anchor-permalink" href="#API-reference" title="Permalink"></a></h1><article><details class="docstring" open="true"><summary id="StandingColumnWell.borehole_resistance_scw-NTuple{9, Real}"><a class="docstring-binding" href="#StandingColumnWell.borehole_resistance_scw-NTuple{9, Real}"><code>StandingColumnWell.borehole_resistance_scw</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">borehole_resistance_scw(V, H, rb, ro, ri, kp, T₀, ϵb, ϵp)</code></pre><p>Computation of theoretical borehole thermal resistance in a SCW based on Jacques et al. 2025. This  formulation assumes uniform flux along the borehole wall.</p><p><strong>Arguments</strong></p><pre><code class="nohighlight hljs">- `V`: Circulating fluid flow rate [m³/s]
+- `H`: Borehole depth [m]
+- `rb`: Borehole radius [m]
+- `ro`: Outer pipe radius [m]
+- `ri`: Inner pipe radius [m]
+- `kp`: Pipe thermal conductivity [W/mK]
+- `T₀`: Fluid temperature [°C]
+- `ϵb`: (Optional) Borehole roughness height [m]
+- `ϵp`: (Optional) Pipe roughness height [m]</code></pre><p><strong>Output</strong></p><pre><code class="nohighlight hljs">- `Rfb`: Subsurface effective borehole thermal resistance in a SCW [K·m/W]
+- `Rv`: Hydraulic resistance due to the fluid flow [K·m/W]
+- `f`: Friction factor of the borehole [-]</code></pre><p><strong>Reference</strong></p><pre><code class="nohighlight hljs">- Jacques, L., Pasquier, P., Nguyen, A., &amp; Beaudry, G. (2025). Improvement and experimental 
+    validation of an analytical model for standing column wells operated with bleed. Applied 
+    Thermal Engineering, 279, 127620.
+- Todorov, O., Alanne, K., Virtanen, M., &amp; Kosonen, R. (2021). Different Approaches for 
+    Evaluation and Modeling of the Effective Thermal Resistance of Groundwater-Filled Boreholes.
+- Lamarche, L. (2023). Fundamentals of Geothermal Heat Pump Systems: Design and Application. 
+    Springer Nature Switzerland.</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/GHE-jl/StandingColumnWell.jl/blob/bdc68662ffebcc4dcc6887f27d8439b014577b42/src/thermal_resistance_scw.jl#L3-L30">source</a></section></details></article><article><details class="docstring" open="true"><summary id="StandingColumnWell.convergence_flow-Tuple{AbstractMatrix{&lt;:Real}}"><a class="docstring-binding" href="#StandingColumnWell.convergence_flow-Tuple{AbstractMatrix{&lt;:Real}}"><code>StandingColumnWell.convergence_flow</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">convergence_flow(K)</code></pre><p>Evaluate the balance point &quot;m&quot; and the hydraulic conductivities over and under it in a SCW caused by recirculation flow. This is used to compute the effective length in the β-ILS model that considers induced convergent flow in a SCW, as defined by Jacques et al. (2025).</p><p><strong>Arguments</strong></p><pre><code class="nohighlight hljs">- `K`: A (jx2) matrix of &quot;j&quot; hydrogeological layers and their hydraulic properties:
+    - Column 1: Thickness [m]
+    - Column 2: Hydraulic conductivitiy [m/s]</code></pre><p><strong>Output</strong></p><pre><code class="nohighlight hljs">- `H̃₁`: Depressurization length in the borehole [m]
+- `H̃₂`: Surpressurization length in the borehole [m]
+- `K̃₁`: Hydraulic conductivity above the balance point [m/s]
+- `K̃₂`: Hydraulic conductivity below the balance point [m/s]</code></pre><p><strong>Reference</strong></p><pre><code class="nohighlight hljs">- Jacques, L., Pasquier, P., Nguyen, A., &amp; Beaudry, G. (2025). Improvement and experimental 
+    validation of an analytical model for standing column wells operated with bleed. Applied 
+    Thermal Engineering, 279, 127620.</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/GHE-jl/StandingColumnWell.jl/blob/bdc68662ffebcc4dcc6887f27d8439b014577b42/src/beta_infinite_line_source.jl#L189-L208">source</a></section></details></article><article><details class="docstring" open="true"><summary id="StandingColumnWell.βils-Tuple{Any, Real, Real, Real, Real, Real, AbstractMatrix{&lt;:Real}, AbstractMatrix{&lt;:Real}, Real, Real, Real}"><a class="docstring-binding" href="#StandingColumnWell.βils-Tuple{Any, Real, Real, Real, Real, Real, AbstractMatrix{&lt;:Real}, AbstractMatrix{&lt;:Real}, Real, Real, Real}"><code>StandingColumnWell.βils</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">βils(t, V, β, H, rb, ro, k, K, f, ΔHₚ, rₚ)
+βils(t, V, β, H, rb, ro, k, K, Re, ϵb, ΔHₚ, rₚ)
+βils(t, V, β, H, rb, ro, k, K, ϵb, ρ, μ, ΔHₚ, rₚ)</code></pre><p>Compute the analytical model developped by Nguyen et al. (2025) for standing column wells (SCW). The output is a g-function that requires a heat load per unit of borehole  length [W/m] to provide the borehole wall temperature.</p><p><strong>Arguments</strong></p><pre><code class="nohighlight hljs">- `t`: Time vector (nₜ x 1) [s]
+- `V`: Circulating fluid flow rate ([m³/s])
+- `β`: Fluid bleed rate ratio (between 0.01 and 1) [-]
+- `H`: Borehole depth [m]
+- `rb`: Borehole radius [m]
+- `ro`: Outer pipe radius [m]
+- `k`: A (ix3) matrix of &quot;i&quot; geological layers and their thermal properties:
+    - Column 1: Thickness [m]
+    - Column 2: Thermal conductivity [W/mK]
+    - Column 3: Volumetric specific heat [J/m³K]
+    - Example: [20 k₁ C₁; 80 K₂ C₂] for 2 layers of 20m and 80m thicknesses
+    - Note: For a single layer ground, the first value is equal to `H`.
+- `K`: A (jx2) matrix of &quot;j&quot; hydrogeological layers and their hydraulic properties:
+    - Column 1: Thickness [m]
+    - Column 2: Hydraulic conductivitiy [m/s]
+    - Example: [20 K₁; 80 K₂] for 2 layers of 20m and 80m thicknesses
+- `f`: Borehole (not pipe) friction factor from the thermal resistance (Rb_SCW()) [-]
+- `ΔHₚ`: Drawdown caused by starting the recirculation flow in the SCW [m]
+- `rₚ`: Horizontal influence radius of the recirculation flow in the SCW [m]
+- `Re`: Reynolds number of the flow in the borehole (rb - ro) [-]
+- `ϵb`: Borehole roughness height [m]
+- `ρ`: Fluid density [kg/m³]
+- `μ`: Fluid dynamic viscosity [Pa·s]</code></pre><p><strong>Output</strong></p><pre><code class="nohighlight hljs">- `g`: A g-function corresponding to the borehole wall temperature of the SCW [°Cm/W]</code></pre><p><strong>Reference</strong></p><pre><code class="nohighlight hljs">- Nguyen, A., Jacques, L., &amp; Pasquier, P. (2025). An easy-to-use analytical model for 
+    standing column wells operating with bleed. Applied Thermal Engineering.
+    https://doi.org/10.1016/j.applthermaleng.2024.124543
+- Jacques, L., Pasquier, P., Nguyen, A., &amp; Beaudry, G. (2025). Improvement and experimental 
+    validation of an analytical model for standing column wells operated with bleed. Applied 
+    Thermal Engineering, 279, 127620.</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/GHE-jl/StandingColumnWell.jl/blob/bdc68662ffebcc4dcc6887f27d8439b014577b42/src/beta_infinite_line_source.jl#L78-L119">source</a></section></details></article><article><details class="docstring" open="true"><summary id="StandingColumnWell.βils_outlet-Tuple{AbstractArray{&lt;:Real}, Real, Real, Real}"><a class="docstring-binding" href="#StandingColumnWell.βils_outlet-Tuple{AbstractArray{&lt;:Real}, Real, Real, Real}"><code>StandingColumnWell.βils_outlet</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">βils_outlet(gb, Rfb, Rv, β)
+βils_outlet(t, V, β, H, rb, ro, k, K, Rfb, Rv, f, ΔHₚ, rₚ)
+βils_outlet(t, V, β, H, rb, ro, ri, k, kp, K, T₀, ϵb, ϵp, ΔHₚ, rₚ)</code></pre><p>Compute the borehole outlet g-function from the β-ILS model and the thermal resistance of the SCW. The function computes the borehole wall (g-function) using the β-ILS model, then adjusts it to obtain the outlet g-function using the development from Jacques et al. (2025). The obtained g-function is for an impulse of 1 W/m.</p><p><strong>Arguments</strong></p><pre><code class="nohighlight hljs">- `t`: Time vector (nₜ x 1) [s]
+- `V`: Circulating fluid flow rate [m³/s]
+- `β`: Fluid bleed rate ratio (between 0.01 and 1) [-]
+- `H`: Borehole depth [m]
+- `rb`: Borehole radius [m]
+- `ro`: Outer pipe radius [m]
+- `ri`: Inner pipe radius [m]
+- `k`: A (ix3) matrix of &quot;i&quot; geological layers and their thermal properties:
+    - Column 1: Thickness [m]
+    - Column 2: Thermal conductivity [W/mK]
+    - Column 3: Volumetric specific heat [J/m³K]
+    - Example: [20 k₁ C₁; 80 K₂ C₂] for 2 layers of 20m and 80m thicknesses
+    - Note: For a single layer ground, the first value is equal to `H`.
+- `kp`: Pipe thermal conductivity [W/mK]
+- `K`: A (jx2) matrix of &quot;j&quot; hydrogeological layers and their hydraulic properties:
+    - Column 1: Thickness [m]
+    - Column 2: Hydraulic conductivitiy [m/s]
+    - Example: [20 K₁; 80 K₂] for 2 layers of 20m and 80m thicknesses
+- `T₀`: Initial ground temperature [°C] (used for water properties)
+- `ϵb`: Borehole roughness height [m]
+- `ϵp`: Pipe roughness height [m]
+- `ΔHₚ`: Drawdown caused by recirculation flow in the SCW [m]
+- `rₚ`: Horizontal influence radius of the recirculation flow in the SCW [m]
+- `gb`: A g-function corresponding to the borehole wall temperature of the SCW [°Cm/W]
+- `Rfb`: Subsurface effective borehole thermal resistance in a SCW [K·m/W]
+- `Rv`: Hydraulic resistance due to the fluid flow [K·m/W]
+- `f`: Friction factor of the borehole [-]</code></pre><p><strong>Output</strong></p><pre><code class="nohighlight hljs">- `g̃`: A g-function for the outlet fluid temperature of SCW [°Cm/W]</code></pre><p><strong>Reference</strong></p><pre><code class="nohighlight hljs">- Nguyen, A., Jacques, L., &amp; Pasquier, P. (2025). An easy-to-use analytical model for 
+    standing column wells operating with bleed. Applied Thermal Engineering.
+    https://doi.org/10.1016/j.applthermaleng.2024.124543
+- Jacques, L., Pasquier, P., Nguyen, A., &amp; Beaudry, G. (2025). Improvement and experimental 
+    validation of an analytical model for standing column wells operated with bleed. Applied 
+    Thermal Engineering, 279, 127620.</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/GHE-jl/StandingColumnWell.jl/blob/bdc68662ffebcc4dcc6887f27d8439b014577b42/src/beta_infinite_line_source.jl#L8-L54">source</a></section></details></article></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../">« Home</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 18:02">Tuesday 22 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
